@@ -1,87 +1,68 @@
-# Active Context: Next.js Starter Template
+# Active Context: RPY Translator
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**Project Status**: ✅ Complete
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+RPY Translator - A tool for translating Ren'Py game files with GUI.
 
 ## Recently Completed
 
-- [x] Base Next.js 16 setup with App Router
-- [x] TypeScript configuration with strict mode
-- [x] Tailwind CSS 4 integration
-- [x] ESLint configuration
-- [x] Memory bank documentation
-- [x] Recipe system for common features
+- [x] RPY parser module for extracting translatable strings
+- [x] Translation memory module for caching translations
+- [x] Translation engines module with token preservation (Mock, LibreTranslate, Argos)
+- [x] Reinserter module for applying translations back to RPY files
+- [x] Config manager module for settings persistence
+- [x] Translator core orchestrator
+- [x] GUI with Tkinter
+- [x] Main entry point
+- [x] Build files (requirements.txt, build.spec, build.sh)
+- [x] All tests passing
 
-## Current Structure
+## Project Structure
 
-| File/Directory | Purpose | Status |
-|----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
-| `.kilocode/` | AI context & recipes | ✅ Ready |
+| File | Purpose | Status |
+|------|---------|--------|
+| `src/rpy_parser.py` | Parse RPY files | ✅ |
+| `src/translation_memory.py` | Cache translations | ✅ |
+| `src/translation_engines.py` | Translation engines | ✅ |
+| `src/reinserter.py` | Reinsert translations | ✅ |
+| `src/config_manager.py` | Settings management | ✅ |
+| `src/translator_core.py` | Main orchestrator | ✅ |
+| `src/gui.py` | Tkinter GUI | ✅ |
+| `src/main.py` | Entry point | ✅ |
+| `src/build.spec` | PyInstaller spec | ✅ |
+| `src/build.sh` | Build script | ✅ |
+| `src/requirements.txt` | Dependencies | ✅ |
 
-## Current Focus
+## Features
 
-The template is ready. Next steps depend on user requirements:
+- Parse Ren'Py RPY files and extract translatable strings
+- Multiple translation engines (Mock, LibreTranslate, Argos)
+- Token preservation: [variables], {b}, {color}, __dunder__
+- Translation memory cache
+- GUI with Tkinter
+- Export to JSON, CSV, TMX formats
 
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
+## How to Run
 
-## Quick Start Guide
-
-### To add a new page:
-
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
+```bash
+cd src
+python3 main.py
 ```
 
-### To add components:
+## How to Build Executable
 
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
+```bash
+cd src
+pip install -r requirements.txt
+pyinstaller build.spec --clean
 ```
 
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
-
-## Pending Improvements
-
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
+The executable will be in `dist/rpy_translator`
 
 ## Session History
 
 | Date | Changes |
 |------|---------|
-| Initial | Template created with base setup |
+| 2026-04-13 | Created complete RPY Translator project |

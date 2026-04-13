@@ -1,0 +1,14 @@
+# RPY Translator Dependencies
+# Core dependencies
+requests>=2.28.0
+
+# Optional: LibreTranslate API support
+# uncomment if you want to use LibreTranslate
+# libretranslate-api>=1.0.0
+
+# Optional: Argos Translate (offline ML translation)
+# uncomment if you want to use Argos Translate
+# argos-translate>=2.0.0
+
+# Build dependencies
+pyinstaller>=5.0
